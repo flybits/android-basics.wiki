@@ -1,4 +1,4 @@
-**Using Flybits**
+## Using Flybits
 
 ### Setting Up
 * [Signing Up](https://github.com/flybits/android-basics/wiki/Signing-up-to-Flybits)
