@@ -1,1 +1,1 @@
-Welcome to the android-basics wiki!
+This wiki is your guide to using the various components within the Flybits SDKs.
