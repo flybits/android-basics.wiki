@@ -5,3 +5,4 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 * [Creating Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project)
 
 ### Development
+* [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies)
