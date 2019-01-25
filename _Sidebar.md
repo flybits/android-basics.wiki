@@ -5,3 +5,4 @@
 * [Creating Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project)
 
 ### Development
+* [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies)
