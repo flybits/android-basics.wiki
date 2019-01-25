@@ -1,4 +1,7 @@
 **Using Flybits**
 
+### Setting Up
 * [Signing Up](https://github.com/flybits/android-basics/wiki/Signing-up-to-Flybits)
 * [Creating Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project)
+
+### Developing
