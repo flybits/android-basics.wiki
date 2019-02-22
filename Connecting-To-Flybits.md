@@ -68,20 +68,21 @@ In order to successfully connect to Flybits, the application must decide how to 
 
 ### Disconnecting From FlybitsManager
 
-The opposite of connecting to through the FlybitsManager is to `disconnect`. `The connect(...)` method is responsible for making the initial connection to Flybits while disconnect is responsible for severing that connection. The combination of connecting/disconnecting should be used lightly - consider it as enable/disable functionality - **IT SHOULD NOT BE CALLED EVERYTHING TIME YOUR APPLICATION IS STARTED AND DESTROYED**. Below is an example of disconnecting.
+The opposite of connecting to through the FlybitsManager is to `disconnect`. `The connect(...)` method is responsible for making the initial connection to Flybits while disconnect is responsible for severing that connection. The combination of connecting/disconnecting should be used lightly - consider it as enable/disable functionality - **IT SHOULD NOT BE CALLED EVERY TIME YOUR APPLICATION IS STARTED AND DESTROYED**. Below is an example of disconnecting.
 
 ```java
 manager.disconnect(new BasicResultCallback() {
     @Override
     public void onSuccess() {
-        //You are disconnect from Flybits ... sad.
+        //You are disconnected from Flybits ... sad.
     }
 
     @Override
     public void onException(FlybitsException exception) {
         //Something has gone wrong ... check the exception
     }
-});```
+});
+```
 
 ### Is there a Connection Available?
 
@@ -104,4 +105,5 @@ FlybitsManager.isConnected(getContext(), true, new ConnectionResultCallback() {
     public void onException(FlybitsException exception) { 
         //Something has gone wrong ... check the exception
     }
-});```
+});
+```
