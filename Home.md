@@ -3,6 +3,7 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 ### Setting Up - Developer Portal
 * [Signing Up](https://github.com/flybits/android-basics/wiki/Signing-up-to-Flybits)
 * [Creating Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project)
+* [Creating Content Templates](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template)
 
 ### Development
 * [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies)
