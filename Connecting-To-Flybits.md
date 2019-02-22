@@ -65,3 +65,43 @@ In order to successfully connect to Flybits, the application must decide how to 
 * **OAuth authentication** creates a connection using a 3rd Party OAuth provider such as Facebook or Google.
 
 `OAuthIDP idp = new OAuthIDP(OAuthIDP.SupportedIDP.FACEBOOK, "SOME ACCESS TOKEN", "SOME CLIENT ID");`
+
+### Disconnecting From FlybitsManager
+
+The opposite of connecting to through the FlybitsManager is to `disconnect`. `The connect(...)` method is responsible for making the initial connection to Flybits while disconnect is responsible for severing that connection. The combination of connecting/disconnecting should be used lightly - consider it as enable/disable functionality - **IT SHOULD NOT BE CALLED EVERYTHING TIME YOUR APPLICATION IS STARTED AND DESTROYED**. Below is an example of disconnecting.
+
+```java
+manager.disconnect(new BasicResultCallback() {
+    @Override
+    public void onSuccess() {
+        //You are disconnect from Flybits ... sad.
+    }
+
+    @Override
+    public void onException(FlybitsException exception) {
+        //Something has gone wrong ... check the exception
+    }
+});```
+
+### Is there a Connection Available?
+
+Since we do not want to call the `connect(...)` method every time, we need a way to determine whether or not the application currently has a connection or not. The simplest way to do this is to check where or not there is a valid connection as indicated below.
+
+```java
+FlybitsManager.isConnected(getContext(), true, new ConnectionResultCallback() {
+    @Override
+    public void onConnected() {
+        //You are connected proceed normally.
+    }
+
+    @Override
+    public void notConnected() {
+        //Unfortunately you are not connected. Make sure the Flybits `connect(...)` is called before displaying
+        //any Flybits Content because guess what ... it won't show
+    }
+
+    @Override
+    public void onException(FlybitsException exception) { 
+        //Something has gone wrong ... check the exception
+    }
+});```
