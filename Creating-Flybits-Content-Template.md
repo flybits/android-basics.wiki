@@ -20,6 +20,6 @@ Below is an example of a filled out Content template that represents an item on 
 
 ![Filled out Content Template](https://github.com/flybits/android-basics/blob/master/screenshots/dp-template-fields.png)
 
-Once you are satisfied with your Content Template, select the `Save Template` button on the top right.
+Once you are satisfied with your Content Template, select the `Create Template` button on the top right.
 
 ![Content Template Finished](https://github.com/flybits/android-basics/blob/master/screenshots/dp-created-template.png)
