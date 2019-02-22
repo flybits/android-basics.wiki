@@ -84,7 +84,7 @@ manager.disconnect(new BasicResultCallback() {
 });
 ```
 
-### Is there a Connection Available?
+### Is there a valid Flybits connection set up?
 
 Since we do not want to call the `connect(...)` method every time, we need a way to determine whether or not the application currently has a connection or not. The simplest way to do this is to check where or not there is a valid connection as indicated below.
 
