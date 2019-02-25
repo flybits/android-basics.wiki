@@ -1,5 +1,3 @@
-## Setting Up Android Studio Dependencies
-
 At this moment there are 3 Android dependencies (SDKs) that you may decide to use in your Android application based on the needs of your application. If you are unsure which dependency to use, we recommend adding them all and removing them in the future if you realize that they are not needed. Below is the snippet that should be added to your module's build.gradle file under the dependencies section.
 
     implementation "com.flybits.v3:context:${lastest_flybits_lib}"
