@@ -1,5 +1,3 @@
-## Creating Flybits Content Template
-
 Once you have [created your first Flybits project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project) through the Developer Portal, and [connected to Flybits using the Flybits Manager](https://github.com/flybits/android-basics/wiki/Connecting-To-Flybits) - it is time to create your first Content that should be displayed to the user. Before we get into the code, let\'s create Content inside the newly created Flybits Project. 
 
 ### Build your first Content Template
