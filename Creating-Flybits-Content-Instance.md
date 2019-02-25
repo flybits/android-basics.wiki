@@ -8,5 +8,14 @@ You will be taken your unique Experience Studio home page which looks like the f
 
 ![Porject Overview](https://github.com/flybits/android-basics/blob/master/screenshots/es-initial.png)
 
-Your Experience Studio will be empty as you are just beginning to start your experience. In order to build your first 
+Your Experience Studio will be empty as you are just beginning to start your Flybits experience. In order to build your first Content, you should navigate to the Content Hub and click on the `+ NEW CONTENT` button which will display the following screen
+
+![Content Options](https://github.com/flybits/android-basics/blob/master/screenshots/es-content-options.png)
+
+From this screen, you can select a previously created Content Template in order to build your first Flybits content from. Let's use our MenuItem Content Template that we created in the [Content Template section](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template) and create a Chicken Parmigiana content. 
+
+![Filled out Content](https://github.com/flybits/android-basics/blob/master/screenshots/es-content-filled-out.png)
+
+Once you are satisfied with your content, click the `CREATE` button and the Content Instance will be created.
  
+![Created Content](https://github.com/flybits/android-basics/blob/master/screenshots/es-created-content.png)
