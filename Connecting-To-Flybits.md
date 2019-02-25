@@ -1,5 +1,3 @@
-## Connecting To Flybits
-
 Once you have successfully imported the [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies) and synced, you will be ready to connect your application to your previously [created Flybits Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project). 
 
 ### Creating a FlybitsManager
