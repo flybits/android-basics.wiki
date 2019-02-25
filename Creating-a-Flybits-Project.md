@@ -1,5 +1,3 @@
-## Creating a Project
-
 Once you have verified your email, you will be to create your first Flybits project. By access the [My Projects](https://devportal.flybits.com/#/projects) sections of the Flybits Developer Portal as seen below, you will be able to now select the **Create New Project** tile.
 
 ![My Projects](https://github.com/flybits/android-basics/blob/master/screenshots/dp-empty-project.png)
