@@ -3,8 +3,8 @@ Once you have successfully connected to the [FlybitsManager](https://github.com/
 In order to retrieve Content you need to make sure you that you have activated the `KernelScope` as part of your FlybitsManager connection process. Once you FlybitsManager is connected you can call the Kernel SDK's Content.get(...) static method in order to retrieve relevant Content Instances. Below is an example of such a call.
 
 ```java
-    ContentParameters parameters = new ContentParameters.Builder()
-        //Set the limit and offset for paging purposes
+ContentParameters parameters = new ContentParameters.Builder()
+//Set the limit and offset for paging purposes
         .setPaging(10, 0)
         //Indicates that you only want to retrieve Content that was created using the "menuitem" Content Template
         .setTemplateType("menuitem")
