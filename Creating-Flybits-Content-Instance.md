@@ -16,6 +16,6 @@ From this screen, you can select a previously created Content Template in order 
 
 ![Filled out Content](https://github.com/flybits/android-basics/blob/master/screenshots/es-content-filled-out.png)
 
-Once you are satisfied with your content, click the `CREATE` button and the Content Instance will be created.
+Once you are satisfied with your content, click the `CREATE` button and the Content Instance will be created. It is important to note that you still need to associate the created Content Instance to an `Experience` in order to be able to retrieve it by your application.
  
 ![Created Content](https://github.com/flybits/android-basics/blob/master/screenshots/es-created-content.png)
