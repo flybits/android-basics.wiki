@@ -5,29 +5,29 @@ In order to retrieve Content you need to make sure you that you have activated t
 ```java
 ContentParameters parameters = new ContentParameters.Builder()
 //Set the limit and offset for paging purposes
-        .setPaging(10, 0)
-        //Indicates that you only want to retrieve Content that was created using the "menuitem" Content Template
-        .setTemplateType("menuitem")
-        //Indicates that you only want to retrieve relevant Content that contains the "A" label
-        .setLabels("A")
-        //Indicates that you want to cache the first 10 entries from this request under the key CACHING_KEY_RELEVANT
-        .setCaching(CACHING_KEY_RELEVANT, 10)
-        .build();
+.setPaging(10, 0)
+//Indicates that you only want to retrieve Content that was created using the "menuitem" Content Template
+.setTemplateType("menuitem")
+//Indicates that you only want to retrieve relevant Content that contains the "A" label
+.setLabels("A")
+//Indicates that you want to cache the first 10 entries from this request under the key CACHING_KEY_RELEVANT
+.setCaching(CACHING_KEY_RELEVANT, 10)
+.build();
 
-    Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
-        @Override
-        public void onSuccess(ArrayList<Content> items) {
-            //Yay you retrieved your first list of Flybits Content.
-        }
+Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
+    @Override
+    public void onSuccess(ArrayList<Content> items) {
+        //Yay you retrieved your first list of Flybits Content.
+    }
 
-        @Override
-        public void onException(FlybitsException exception) {
-            //Indicates that that there was an error with your request.
-        }
+    @Override
+    public void onException(FlybitsException exception) {
+        //Indicates that that there was an error with your request.
+    }
 
-        @Override
-        public void onLoadedAllItems() {
-            //Indicates that no more items can be retrieved and you have reached the end of the list.
-        }
-    });
+    @Override
+    public void onLoadedAllItems() {
+        //Indicates that no more items can be retrieved and you have reached the end of the list.
+    }
+});
 ```
