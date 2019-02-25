@@ -31,3 +31,122 @@ Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
     }
 });
 ```
+
+You may choose to get all the Content instances that are relevant to the user or you may choose to filter the results based on options such as labels, pages, templates, location, etc. in order to provide the best experience for your users. This is done using the `ContentParameters` class as seen in the code snippet above. You also have the ability to cache the information so that it can be used in an offline mode.
+
+Once you have retrieved your list of relevant Content Instances you need to parse them into the correct objects so that those objects can be displayed to your end users. Apart for any custom business logic that you want to add to your application. The parsing of the Content Instance is done through Content Data classes, which will looks very similar to the Content Templates that you created through your Developer Portal. Let's create Content Data classes based on the Content Template that we created [here](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template) as seen below.
+
+![Filled out Content Template](https://github.com/flybits/android-basics/blob/master/screenshots/dp-template-fields.png)
+
+This template a number of text fields (Strings) and an object inside the root object called Nutrition. A corresponding Content Data class will look like the following.
+
+```java
+public class MenuItem implements Parcelable {
+    public String name;
+    public String description;
+    public String price;
+    public Nutrition nutrition;
+
+    public MenuItem(){}
+
+    protected MenuItem(Parcel in) {
+        name = in.readString();
+        description = in.readString();
+        price = in.readString();
+        nutrition = in.readParcelable(Nutrition.class.getClassLoader());
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(name);
+        dest.writeString(description);
+        dest.writeString(price);
+        dest.writeParcelable(nutrition, flags);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<MenuItem> CREATOR = new Creator<MenuItem>() {
+        @Override
+        public MenuItem createFromParcel(Parcel in) {
+            return new MenuItem(in);
+        }
+
+        @Override
+        public MenuItem[] newArray(int size) {
+            return new MenuItem[size];
+        }
+    };
+}
+```
+
+and
+
+```java
+public class Nutrition implements Parcelable {
+
+    public String calories;
+    public String isVegetarian;
+    public String isGlutenFree;
+
+    public Nutrition(){}
+
+    protected Nutrition(Parcel in) {
+        calories = in.readString();
+        isVegetarian = in.readString();
+        isGlutenFree = in.readString();
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(calories);
+        dest.writeString(isVegetarian);
+        dest.writeString(isGlutenFree);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<Nutrition> CREATOR = new Creator<Nutrition>() {
+        @Override
+        public Nutrition createFromParcel(Parcel in) {
+            return new Nutrition(in);
+        }
+
+        @Override
+        public Nutrition[] newArray(int size) {
+            return new Nutrition[size];
+        }
+    };
+}
+```
+
+**It is very important to note that your attributes must be public and you must have an empty constructor as part of your classes.**
+
+Now that you have your Content Data classes ready let's parse the Content we retrieved from the first code snippet on this page. Let's take a look at the `onSuccess(...)` method.
+
+```java
+Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
+    @Override
+    public void onSuccess(ArrayList<Content> items) {
+        for (Content item : items){
+            //Make the item is of the type you want (Get this from your Content Template in the Dev Portal
+            if(item.getType().equals(MENU_ITEM_TYPE){
+                MenuItem item = item.getData(MenuItem.class);
+                //Do Something with your new Item - like add it to a RecyclerView
+            }
+        }
+    }
+
+    @Override
+    public void onException(FlybitsException exception) {}
+
+    @Override
+    public void onLoadedAllItems() {}
+});
+```
