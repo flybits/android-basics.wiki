@@ -136,9 +136,13 @@ Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
     public void onSuccess(ArrayList<Content> items) {
         for (Content item : items){
             //Make the item is of the type you want (Get this from your Content Template in the Dev Portal
-            if(item.getType().equals(MENU_ITEM_TYPE){
-                MenuItem item = item.getData(MenuItem.class);
-                //Do Something with your new Item - like add it to a RecyclerView
+            if(item.getType().equals(MENU_ITEM_TYPE)){
+                try {
+                    MenuItem menuItem = item.getData(MenuItem.class);
+                    //Do Something with your new Item - like add it to a RecyclerView
+                }catch (FlybitsException exception){
+                    //You MenuItem does not form the same structure as the Content Template that you created in your Project. Please confirm you Content Data class.
+                }
             }
         }
     }
