@@ -5,6 +5,7 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 * [Creating Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project)
 * [Creating Content Templates](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template)
 * [Creating Content Instances](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Instance)
+* [Creating Experience](https://github.com/flybits/android-basics/wiki/Create-your-Experience)
 
 ### Development
 * [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies)
