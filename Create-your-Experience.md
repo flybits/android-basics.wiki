@@ -8,8 +8,8 @@ To create an Experience you need to click on the `+ NEW EXPERIENCE` button on th
 
 In the New Experience page you have 3 sections, the left most section is the definition of the Experience including the Name, Description and Labels associated to the Experience. The middle section allows you to choose the Context Rule that should be fulfilled by the end user in order for the Content Instance to be available to them. Only one Context Rule can be chosen per Experience in order to avoid collisions. The right most section is a list of Content Instances that can be chosen to be activated once the Context Rule is evaluated as true. You can choose 1+ Content Instances.
 
-![Experience Entered](https://github.com/flybits/android-basics/blob/master/screenshots/es-initial.png)
+![Experience Entered](https://github.com/flybits/android-basics/blob/master/screenshots/es-experience-creation.png)
 
 Once you have finished entering your Experience, you will need to click the `CREATE` on the bottom right for the Experience to create it. Once you create the Experience, it is put in a deactivated state which you as the Experience Studio user have to activate in order for the application to be to retrieve Content Instances that are part of the Experience.
 
-![Experience Created](https://github.com/flybits/android-basics/blob/master/screenshots/es-initial.png)
+![Experience Created](https://github.com/flybits/android-basics/blob/master/screenshots/es-experience-created.png)
