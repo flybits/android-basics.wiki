@@ -4,6 +4,7 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 * [Signing Up](https://github.com/flybits/android-basics/wiki/Signing-up-to-Flybits)
 * [Creating Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project)
 * [Creating Content Templates](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template)
+* [Enabling Push Notifications](https://github.com/flybits/android-basics/wiki/Enabling-Push-Notifications)
 
 ### Setting Up - Experience Studio
 * [Creating Content Instances](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Instance)
