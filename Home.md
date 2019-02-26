@@ -17,3 +17,4 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 * [Connecting To Flybits](https://github.com/flybits/android-basics/wiki/Connecting-To-Flybits)
 * [Getting Relevant Content](https://github.com/flybits/android-basics/wiki/Getting-Content)
 * [Receiving Push Notifications](https://github.com/flybits/android-basics/wiki/Receiving-Push-Notifications)
+* [Push Notifications History](https://github.com/flybits/android-basics/wiki/Push-Notification-History)
