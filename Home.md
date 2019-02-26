@@ -18,3 +18,5 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 * [Getting Relevant Content](https://github.com/flybits/android-basics/wiki/Getting-Content)
 * [Receiving Push Notifications](https://github.com/flybits/android-basics/wiki/Receiving-Push-Notifications)
 * [Push Notification Options](https://github.com/flybits/android-basics/wiki/Push-Notification-Options)
+* [Sending Context Data](https://github.com/flybits/android-basics/wiki/Sending-Context-Data)
+* [Custom Context Data](https://github.com/flybits/android-basics/wiki/Custom-Context-Data)
