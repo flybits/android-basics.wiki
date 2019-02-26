@@ -1,4 +1,4 @@
-The first step to enabling Push Notifications within your Flybits project is to create a [Firebase Project](https://console.firebase.google.com) through which Push Notifications will be sent to from Flybits. You must create a first a Firebase Project as indicated below.
+The first step to enabling Push Notifications within your Flybits project is to create a [Firebase Project](https://console.firebase.google.com). Firebase is the system for which Google delivers push notification to application, hence you must first create a Firebase Project as indicated below.
 
 ![Firebase](https://github.com/flybits/android-basics/blob/master/screenshots/firebase-create.png)
 
