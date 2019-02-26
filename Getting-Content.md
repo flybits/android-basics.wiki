@@ -41,15 +41,15 @@ Once you have retrieved your list of relevant Content Instances you need to pars
 This template a number of text fields (Strings) and an object inside the root object called Nutrition. A corresponding Content Data class will look like the following.
 
 ```java
-public class MenuItem implements Parcelable {
+public class MenuOption implements Parcelable {
     public String name;
     public String description;
     public String price;
     public Nutrition nutrition;
 
-    public MenuItem(){}
+    public MenuOption(){}
 
-    protected MenuItem(Parcel in) {
+    protected MenuOption(Parcel in) {
         name = in.readString();
         description = in.readString();
         price = in.readString();
@@ -69,15 +69,15 @@ public class MenuItem implements Parcelable {
         return 0;
     }
 
-    public static final Creator<MenuItem> CREATOR = new Creator<MenuItem>() {
+    public static final Creator<MenuOption> CREATOR = new Creator<MenuOption>() {
         @Override
-        public MenuItem createFromParcel(Parcel in) {
-            return new MenuItem(in);
+        public MenuOption createFromParcel(Parcel in) {
+            return new MenuOption(in);
         }
 
         @Override
-        public MenuItem[] newArray(int size) {
-            return new MenuItem[size];
+        public MenuOption[] newArray(int size) {
+            return new MenuOption[size];
         }
     };
 }
@@ -138,10 +138,10 @@ Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
             //Make the item is of the type you want (Get this from your Content Template in the Dev Portal
             if(item.getType().equals(MENU_ITEM_TYPE)){
                 try {
-                    MenuItem menuItem = item.getData(MenuItem.class);
+                    MenuOption menuOption = item.getData(MenuOption.class);
                     //Do Something with your new Item - like add it to a RecyclerView
                 }catch (FlybitsException exception){
-                    //You MenuItem does not form the same structure as the Content Template that you created in your Project. Please confirm you Content Data class.
+                    //You MenuOption does not form the same structure as the Content Template that you created in your Project. Please confirm you Content Data class.
                 }
             }
         }
