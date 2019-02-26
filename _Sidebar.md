@@ -19,3 +19,4 @@
 * [Connecting](https://github.com/flybits/android-basics/wiki/Connecting-To-Flybits)
 * [Getting Relevant Content](https://github.com/flybits/android-basics/wiki/Getting-Content) 
 * [Receiving Push](https://github.com/flybits/android-basics/wiki/Receiving-Push-Notifications)
+* [Push Notifications History](https://github.com/flybits/android-basics/wiki/Push-Notification-History)
