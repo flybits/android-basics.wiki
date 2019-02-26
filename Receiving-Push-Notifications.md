@@ -13,16 +13,12 @@ Add google-services plugin to the end of your Module's build.gradle class
 apply plugin: 'com.google.gms.google-services'
 ```
 
-Finally make sure that module has a google-services.json that is retrieved from your [Firebase Project](https://console.firebase.google.com) that you created [here](https://github.com/flybits/android-basics/wiki/Enabling-Push-Notifications)
+Finally make sure that module has a google-services.json that is retrieved from your [Firebase Project](https://console.firebase.google.com) that you created [here](https://github.com/flybits/android-basics/wiki/Enabling-Push-Notifications).
 
 ### Creating a FCM Push Receiver Service
 Once you environment is set up with everything that you need for Firebase you need to create an Android Service class for retrieving Push Notification and displaying them to the end user. Below is an example of such a class.
 ```java
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.content.Context;
-import android.os.Build;
-import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 import com.flybits.android.push.FlybitsNotificationManager;
 import com.flybits.android.push.PushManager;
@@ -83,56 +79,20 @@ public class BasicsFCMReceiver extends FirebaseMessagingService {
     private void displayPushSimple(Context context, Push push){
 
         FlybitsNotificationManager manager = new FlybitsNotificationManager.Simplifier(context, push, R.mipmap.ic_flybits_notification)
-            //you may choose to have other options here.
+            //Other Notification Options can be added here
             .build();
 
         manager.show();
     }
-
-    /************************************************************************
-     * Custom Push Display
-     ***********************************************************************/
-    private void displayPush(Push push) {
-        NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-
-        long[] vibration = new long[1];
-        vibration[0] = 100L;
-
-        NotificationCompat.BigTextStyle bigText = new NotificationCompat.BigTextStyle();
-        bigText.bigText(push.getMessage());
-
-        String txtTitle = (push.getTitle() != null) ? push.getTitle() : getString(R.string.pushEmptyTitle);
-        bigText.setBigContentTitle(txtTitle);
-
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_FLYBITS)
-                        .setContentText(push.getMessage())
-                        .setSmallIcon(R.mipmap.ic_flybits_notification)
-                        .setBadgeIconType(NotificationCompat.BADGE_ICON_SMALL)
-                        .setVibrate(vibration)
-                        .setStyle(bigText)
-                        .setWhen(System.currentTimeMillis())
-                        .setShowWhen(true)
-                        .setAutoCancel(true);
-
-        if (push.getTitle() != null) {
-            mBuilder.setContentTitle(txtTitle);
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel mChannel = new NotificationChannel(NOTIFICATION_CHANNEL_FLYBITS, getString(R.string.pushChannel),
-                    NotificationManager.IMPORTANCE_DEFAULT);
-
-            // Configure the notification channel.
-            mChannel.enableLights(true);
-            mChannel.enableVibration(true);
-
-            // Configure the notification channel.
-            mNotificationManager.createNotificationChannel(mChannel);
-        }
-
-        int num = (int) System.currentTimeMillis();
-        mNotificationManager.notify(num, mBuilder.build());
-    }
 }
+```
+
+### Updating your AndroidManifest.xml file
+The last set to successfully enabling push notification within your application is to add the newly created service from above to your AndroidManifest.xml file. This will allow your application to receive push notifications from Firebase.
+```xml
+<service android:name=".services.BasicsFCMReceiver">
+    <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+    </intent-filter>
+</service>
 ```
