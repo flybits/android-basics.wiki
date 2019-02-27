@@ -1,4 +1,4 @@
-Now that you have [created your first Content Template](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template), it is time to create content using that template that will be displayed to the end user. The creation of Content instances is done through your Project\'s Experience Studio - as part of your Project creation, each project gets access to a unique Experience Studio that allows them to manage an end user's experience. In order to access your experience studio, you can select the `Experience Studio` link in your Developer Portal's project general tab.
+Now that you have [created your first Content Template](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template), it is time to create content using that template that will be displayed to the application user. The creation of content instances is done through your Project\'s Experience Studio - as part of your Project creation, each project gets access to a unique Experience Studio that allows them to manage an application user's experience. In order to access your Experience Studio, you can select the `Experience Studio` link in your Developer Portal's project general tab.
 
 ![Project Overview](https://github.com/flybits/android-basics/blob/master/screenshots/dp-first-project.png)
 
@@ -10,10 +10,10 @@ Your Experience Studio will be empty as you are just beginning to start your Fly
 
 ![Content Options](https://github.com/flybits/android-basics/blob/master/screenshots/es-content-options.png)
 
-From this screen, you can select a previously created Content Template in order to build your first Flybits content from. Let's use our MenuItem Content Template that we created in the [Content Template section](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template) and create a Chicken Parmigiana content. 
+From this screen, you can select a previously created content template in order to build your first Flybits content. Let's use our MenuItem Content Template that we created in the [content template section](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template) and create a Chicken Parmigiana content item. 
 
 ![Filled out Content](https://github.com/flybits/android-basics/blob/master/screenshots/es-content-filled-out.png)
 
-Once you are satisfied with your content, click the `CREATE` button and the Content Instance will be created. It is important to note that you still need to associate the created Content Instance to an `Experience` in order to be able to retrieve it by your application.
+Once you are satisfied with your content, click the `CREATE` button and the content instance will be created. It is important to note that you still need to associate the created content instance to an `Experience` in order to be able to retrieve it by your application.
  
 ![Created Content](https://github.com/flybits/android-basics/blob/master/screenshots/es-created-content.png)
