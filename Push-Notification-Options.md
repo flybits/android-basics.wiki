@@ -1,4 +1,4 @@
-[Receiving Notifications](https://github.com/flybits/android-basics/wiki/Receiving-Push-Notifications) is an important factor for getting your users engage with your application. However, there may be many cases where a user accidentally swipes the notification away or they may want to go back in time to see the different notifications that have been sent to them. This is where a history of push notifications is critical for getting the application to improve its functionality. 
+[Receiving notifications](https://github.com/flybits/android-basics/wiki/Receiving-Push-Notifications) is an important factor for getting your users to engage with your application. However, there may be many cases where a user accidentally swipes the notification away or they may want to go back in time to see the different notifications that have been sent to them. This is where a history of push notifications is critical for getting the application to improve its functionality. 
 
 ### Getting Push Notifications
 Retrieving push notifications that have been sent to the application can be done through the Push.get(...) static method as indicates below.
@@ -33,7 +33,7 @@ Push.get(getActivity(), parameters, new PagedResultCallback<Push>() {
 ```
 
 ### Deleting Push Notifications
-Sometimes you user may want to delete notification that they no longer care about. To do this they should call the delete(...) method inside the Push object from the call above.
+Sometimes you user may want to delete notifications that they no longer care about. To do this they should call the delete(...) method inside the Push object from the call above.
 ```java
 /************************************************************************
  * Step 3 - Delete specific push notification
