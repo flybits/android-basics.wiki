@@ -1,14 +1,15 @@
 While enabling your application with [Reserved Context Plugins](), sometimes you may want to collect `Context Values` from the device that are currently not supported by the Flybits Context SDK. You are in luck there are 2 ways to collect and report this to the Flybits server. The two different approaches include manual and automatic. Manual collection is very useful for reporting `Context Values` on events that happen inside your application like screen views/button clicks/etc. While automatic collection is set up once and periodically processes the `Context Values` and sends them automatically to Flybits regardless of whether or not the application is active.
 
-## Registering to Custom Context Plugins
+## Registering for Custom Context Plugins
 Before we look at both options, we need to create a `ContextData` class that can used by either the manual or automatic approaches. In this example let\'s create a Custom ContextData class that responsible for collecting information about whether or not the phone is connected to a headset/headphones.
 
-### 1. Create a class that extends `ContextData`
+### 1. Create a class that extends ContextData
 Below is an example of the HeadphonesData class that retrieves whether or not a phone has a connected headset to. This data collection is made in the constructor (not the most efficient way to do this but it's easier to explain the process). As part of the ContextData inheritance several methods need to be implemented including
 * equals()
 * fromJson(String)
 * getPluginID()
 * toJson()
+
 The unique Plugin Identifier can be retrieved from the application's Flybits Project within the Context Plugin tab of the Developer Portal and should be returned in the `getPluginID()` method. The `toJson()` method should return a Json representation that should be sent to the server and should be structured based on the Context Plugin that you created.
 ```java
 import android.content.Context;
