@@ -1,18 +1,18 @@
-Once you have successfully connected to the [FlybitsManager](https://github.com/flybits/android-basics/wiki/Connecting-To-Flybits), you will be able to retrieve Content based on the Experiences that you have [set](https://github.com/flybits/android-basics/wiki/Create-your-Experience). Remember that an Experience must active and the Rule you create must be evaluated as true for the end user in order for them to see any Content. The easiest way to test this out is to create an Experience without a Rule as that indicates that everyone should get the Content Instances that are associated to that Experience. 
+Once you have successfully connected to the [FlybitsManager](https://github.com/flybits/android-basics/wiki/Connecting-To-Flybits), you will be able to retrieve content based on the Experiences that you have [set](https://github.com/flybits/android-basics/wiki/Create-your-Experience). Remember that an Experience must be active and the Rule you create must be evaluated as true for the application user in order for them to see any content. The easiest way to test this out is to create an Experience without a `Rule` as that indicates that everyone should get the content instances that are associated to that Experience. 
 
-In order to retrieve Content you need to make sure you that you have activated the `KernelScope` as part of your FlybitsManager connection process. Once you FlybitsManager is connected you can call the Kernel SDK's Content.get(...) static method in order to retrieve relevant Content Instances. Below is an example of such a call.
+In order to retrieve content, you need to make sure you that you have activated the `KernelScope` as part of your FlybitsManager connection process. Once you FlybitsManager is connected you can call the Kernel SDK's `Content.get(...)` static method in order to retrieve relevant content instances. Below is an example of such a call.
 
 ```java
 ContentParameters parameters = new ContentParameters.Builder()
-//Set the limit and offset for paging purposes
-.setPaging(10, 0)
-//Indicates that you only want to retrieve Content that was created using the "menuitem" Content Template
-.setTemplateType("menuitem")
-//Indicates that you only want to retrieve relevant Content that contains the "A" label
-.setLabels("A")
-//Indicates that you want to cache the first 10 entries from this request under the key CACHING_KEY_RELEVANT
-.setCaching(CACHING_KEY_RELEVANT, 10)
-.build();
+    //Set the limit and offset for paging purposes
+    .setPaging(10, 0)
+    //Indicates that you only want to retrieve Content that was created using the "menuitem" Content Template
+    .setTemplateType("menuitem")
+    //Indicates that you only want to retrieve relevant Content that contains the "A" label
+    .setLabels("A")
+    //Indicates that you want to cache the first 10 entries from this request under the key CACHING_KEY_RELEVANT
+    .setCaching(CACHING_KEY_RELEVANT, 10)
+    .build();
 
 Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
     @Override
@@ -32,13 +32,13 @@ Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
 });
 ```
 
-You may choose to get all the Content instances that are relevant to the user or you may choose to filter the results based on options such as labels, pages, templates, location, etc. in order to provide the best experience for your users. This is done using the `ContentParameters` class as seen in the code snippet above. You also have the ability to cache the information so that it can be used in an offline mode.
+You may choose to get all the content instances that are relevant to the user or you may choose to filter the results based on options such as `labels`, `pages`, `templates`, `location`, etc. in order to provide the best experience for your users. This is done using the `ContentParameters` class as seen in the code snippet above. You also have the ability to cache the information so that it can be used in an offline mode.
 
-Once you have retrieved your list of relevant Content Instances you need to parse them into the correct objects so that those objects can be displayed to your end users. Apart for any custom business logic that you want to add to your application. The parsing of the Content Instance is done through Content Data classes, which will looks very similar to the Content Templates that you created through your Developer Portal. Let's create Content Data classes based on the Content Template that we created [here](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template) as seen below.
+Once you have retrieved your list of relevant content instances you need to parse them into the correct objects so that those objects can be displayed to your end users. Apart for any custom business logic that you want to add to your application. The parsing of the content instance is done through content data classes, which will looks very similar to the content templates that you created through your Developer Portal. Let\'s create a content data class based on the content template that we created [here](https://github.com/flybits/android-basics/wiki/Creating-Flybits-Content-Template) as seen below.
 
 ![Filled out Content Template](https://github.com/flybits/android-basics/blob/master/screenshots/dp-template-fields.png)
 
-This template a number of text fields (Strings) and an object inside the root object called Nutrition. A corresponding Content Data class will look like the following.
+This template a number of text fields (Strings) and an object inside the root object called Nutrition. A corresponding content data class will look like the following.
 
 ```java
 public class MenuOption implements Parcelable {
@@ -128,7 +128,7 @@ public class Nutrition implements Parcelable {
 
 **It is very important to note that your attributes must be public and you must have an empty constructor as part of your classes.**
 
-Now that you have your Content Data classes ready let's parse the Content we retrieved from the first code snippet on this page. Let's take a look at the `onSuccess(...)` method.
+Now that you have your content data classes ready let\'s parse the content we retrieved from the first code snippet on this page. Take a look at the `onSuccess(...)` method.
 
 ```java
 Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
