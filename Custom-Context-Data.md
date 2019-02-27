@@ -183,7 +183,7 @@ In order to register for automatically collecting custom `Context Values` associ
 </service>
 ```
 
-### 4b. Starting/Stopping the FlybitsContextPluginService
+### 4b. Automatically Sending Data - Starting/Stopping the Service
 Finally, the last step to automatically starting/stopping the collection of custom `Context Values` is to register for a `GcmNetworkManager` Task. Currently all FlybitsContextPluginServices are GcmTaskServices - however in the near future they will be converted to WorkManager Tasks. Below is an example of how you can construct such a task. This should be constructed and scheduled whenever you would like the Service to start collecting data.
 ```java
 GcmNetworkManager mGcmNetworkManager = GcmNetworkManager.getInstance(getActivity());
@@ -197,7 +197,7 @@ PeriodicTask.Builder task = new PeriodicTask.Builder()
     .setService(HeadphonesService.class);
 mGcmNetworkManager.schedule(task.build());
 ```
-and to stop the service from running when it is no longer needed
+and to stop the service from running when it is no longer needed.
 ```java
 GcmNetworkManager mGcmNetworkManager = GcmNetworkManager.getInstance(getActivity());
 try {
