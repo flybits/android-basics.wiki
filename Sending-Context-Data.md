@@ -4,7 +4,7 @@ Based on the application needs - each application should define which `Contexts`
 
 Remember to enable the ContextScope as part of the FlybitsManager initialization process and include the time to upload Context data as part of the constructor object.
 
-## Registering to Reserved Context Plugins
+## Registering for Reserved Context Plugins
 Reserved Context Plugins refers to `Contexts` that come out of the box from the Flybits Context SDK. These include `Contexts` such as Battery, Network Connectivity, Location (assuming proper permissions are enabled), with many others. A full list of supported `Contexts` can be found under the `ReservedContextPlugin` enum.
 
 ### 1. Registering the Service inside the AndroidManifest.xml
