@@ -20,3 +20,4 @@ This wiki is your guide to using the various components within the Flybits SDKs.
 * [Push Notification Options](https://github.com/flybits/android-basics/wiki/Push-Notification-Options)
 * [Sending Context Data](https://github.com/flybits/android-basics/wiki/Sending-Context-Data)
 * [Custom Context Data](https://github.com/flybits/android-basics/wiki/Custom-Context-Data)
+* [Recording Analytics](https://github.com/flybits/android-basics/wiki/Registering-Analytics)
