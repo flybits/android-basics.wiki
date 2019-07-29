@@ -1,7 +1,7 @@
 Once you have successfully imported the [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies) and synced your project, you will be ready to connect your application to your already [created Flybits Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project). 
 
 ### Creating a FlybitsManager
-The process of connecting/disconnecting from Flybits is done through the `FlybitsManager` class. The `FlybitsManager` has a `Builder` class that helps you create a `FlybitsManager` that is most suitable for your needs. There are various optional methods depending on the needs of your application. Below is an example of the `FlybitsManager.Builder` instantiation with all the methods set. **Make sure you implement only the ones you need**
+The process of authentication to Flybits is done through the `FlybitsManager` class. The `FlybitsManager` has a `Builder` class that helps you create a `FlybitsManager` that is most suitable for your needs. There are various optional methods depending on the needs of your application. Below is an example of the `FlybitsManager.Builder` instantiation with all the methods set. **Make sure you implement only the ones you need**
 ```java
 String PROJECT_ID_FROM_DEV_PORTAL = "";
         
@@ -26,13 +26,8 @@ Once you have constructed your `FlybitsManager` object you will be able to conne
 ```java
 manager.connect(idp, new ConnectionResultCallback() {
     @Override
-    public void onConnected() {
+    public void onSuccess() {
         //You are connected to Flybits! Happy coding
-    }
-
-    @Override
-    public void notConnected() {
-        //Something has gone wrong ... this is an unexpected state
     }
 
     @Override
@@ -55,7 +50,7 @@ In order to successfully connect to Flybits, the application must decide how to 
 
 * **Signed Request Authentication** creates a connection using a private/public key combination. The public key is uploaded to the Flybits Developer Portal and the access token is sent with this IDP, against which the public key will authenticate the access token. If you would like to use this method please contact support@flybits.com for additional information.
 
-` SignedIDP idp = new SignedIDP("SOME ACCESS TOKEN", "SOME SIGNATURE");`
+`SignedIDP idp = new SignedIDP("SOME ACCESS TOKEN", "SOME SIGNATURE");`
 
 * **OAuth Authentication** creates a connection using a 3rd Party OAuth provider such as Facebook or Google.
 
