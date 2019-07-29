@@ -140,7 +140,7 @@ Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
             //Make the item is of the type you want (Get this from your Content Template in the Dev Portal
             if(item.getType().equals(MENU_ITEM_TYPE)){
                 try {
-                    MenuOption menuOption = item.getData(MenuOption.class);
+                    MenuOption menuOption = item.getData(getContext(), MenuOption.class);
                     //Do Something with your new Item - like add it to a RecyclerView
                 }catch (FlybitsException exception){
                     //You MenuOption does not form the same structure as the Content Template that you created in your Project. Please confirm you Content Data class.
