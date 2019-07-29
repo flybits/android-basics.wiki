@@ -12,6 +12,8 @@ ContentParameters parameters = new ContentParameters.Builder()
     .setLabels("A")
     //Indicates that you want to cache the first 10 entries from this request under the key CACHING_KEY_RELEVANT
     .setCaching(CACHING_KEY_RELEVANT, 10)
+    //Get Content that are within the "Radius" of a specific location (latitude, longitude) 
+    .setLocation("address", Latitude, Longitude, Radius)
     .build();
 
 Content.get(getContext(), parameters, new PagedResultCallback<Content>() {
