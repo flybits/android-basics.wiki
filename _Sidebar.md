@@ -16,7 +16,7 @@
 
 ### Development
 * [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies)
-* [Authentication](https://github.com/flybits/android-basics/wiki/Connecting-To-Flybits)
+* [Authentication](https://github.com/flybits/android-basics/wiki/Authentication-With-Flybits)
 * [Getting Relevant Content](https://github.com/flybits/android-basics/wiki/Getting-Content) 
 * [Receiving Notifications](https://github.com/flybits/android-basics/wiki/Receiving-Push-Notifications)
 * [Notification Options](https://github.com/flybits/android-basics/wiki/Push-Notification-Options)
