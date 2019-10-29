@@ -4,19 +4,22 @@ Once you have successfully imported the [Android Dependencies](https://github.co
 The process of authentication to Flybits is done through the `FlybitsManager` class. The `FlybitsManager` has a `Builder` class that helps you create a `FlybitsManager` that is most suitable for your needs. There are various optional methods depending on the needs of your application. Below is an example of the `FlybitsManager.Builder` instantiation with all the methods set. **Make sure you implement only the ones you need**
 ```java
 String PROJECT_ID_FROM_DEV_PORTAL = "";
+
+//Add Kernel Scope which is responsible for retrieving content.
+FlybitsManager.addScope(KernelScope.SCOPE);
+
+//Add Push Scope which is responsible for receiving push notification from Firebase.
+FlybitsManager.addScope(PushScope.SCOPE);
+
+//Add Context Scope which is responsible for sending context data to Flybits
+FlybitsManager.addScope(ContextScope.SCOPE);
         
 FlybitsManager manager = new FlybitsManager.Builder(getContext()) 
     .setProjectId(PROJECT_ID_FROM_DEV_PORTAL)
-    //Add Kernel Scope which is responsible for retrieving content.
-    .addScope(KernelScope.SCOPE)
-    //Add Push Scope which is responsible for receiving push notification from Firebase.
-    .addScope(PushScope.SCOPE)
-    //Add Context Scope which is responsible for sending context data to Flybits
-    .addScope(ContextScope.SCOPE)
     //Enable logging inside the logcat
     .setDebug()
     //Set the language that the SDK should attempt to retrieve Content for. The default is the device language
-    .setLanguage()
+    .setLanguage("en")
     .build();
 ```
 
