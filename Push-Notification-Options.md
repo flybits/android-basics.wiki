@@ -32,10 +32,6 @@ Push.get(getActivity(), parameters, new PagedResultCallback<Push>() {
 });
 ```
 
-```kotlin
-val test = 1
-```
-
 ### Deleting Push Notifications
 Sometimes you user may want to delete notifications that they no longer care about. To do this they should call the delete(...) method inside the Push object from the call above.
 ```java
