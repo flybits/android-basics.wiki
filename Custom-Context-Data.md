@@ -136,74 +136,51 @@ data.updateNow(getContext(), new BasicResultCallback() {
 ```
 ### 2b. Automatically Sending Data
 Sometimes the application may want to periodically check whether or not the phone has a headset/headphones connected in order to take some action on this information (A headset might not be the great example but any type of sensor can be used). This includes when the application is not running. In order to create an automatic reporting mechanism a `FlybitsContextPluginService` class must be extended. Below is an example.
-```java
-import android.os.Bundle;
-import android.util.Log;
-import com.flybits.context.models.ContextData;
-import com.flybits.context.services.FlybitsContextPluginService;
+```kotlin
+import android.content.Context
+import android.os.Bundle
+import androidx.work.WorkerParameters
+import com.flybits.context.models.ContextData
+import com.flybits.context.services.FlybitsContextPluginsWorker
 
-public class HeadphonesService extends FlybitsContextPluginService {
+/************************************************************************
+ * Custom Context Collection
+ * Step 2b - Create a Service class that extends FlybitsContextPluginsWorker
+ ***********************************************************************/
+class HeadphonesWorker(context: Context, workerParameters: WorkerParameters) :
+    FlybitsContextPluginsWorker(context, workerParameters) {
 
-    private final static String _TAG = "PluginHeadphones";
-
-    @Override
-    public ContextData getData() {
-        //This is where the data should be retrieve - in this case the HeadphonesData constructor handles this.
-        return new HeadphonesData(getContext());
+    override fun getData(): ContextData {
+        /************************************************************************
+         * Custom Context Collection
+         * Step 2b - Implement logic for getting Context Values
+         ***********************************************************************/
+        return HeadphonesData(applicationContext)
     }
 
-    @Override
-    public String[] getRequiredPermissions() {
-        //Add permissions that need to be checked to make sure they are granted to continue.
-        return new String[0];
+    override fun getRequiredPermissions(): Array<String> {
+        return arrayOf()
     }
 
-    @Override
-    public void initialize(Bundle bundle) {
-        Log.d(_TAG, "Activated: HeadphonePluggedInService");
-    }
+    override fun initialize(bundle: Bundle?) {}
 
-    @Override
-    public boolean isSupported() {
-        //Perform check to make sure proper permissions are granted as well any hardware checks for support.
-        return true;
+    override fun isSupported(): Boolean {
+        return true
     }
 }
 ```
 
-### 3b. Automatically Sending Data - AndroidManifest.xml
-In order to register for automatically collecting custom `Context Values` associated to whether or not the headset/headphones are currently connected, you need to add the Service from the previous section to the AndroidManifest.xml file as shown below.
-```xml
-<service android:name=".services.HeadphonesService"
-    android:permission="com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE"
-    android:exported="true">
-    <intent-filter>
-        <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY"/>
-    </intent-filter>
-</service>
+### 3b. Automatically Sending Data - Starting/Stopping the Service
+Finally, the last step to automatically starting/stopping the collection of custom `Context Values` is to register the `Worker` you created in the previous step. Below is an example of how you can construct such a `Worker`. 
+```java
+FlybitsContextPlugin pluginHeadphones = new FlybitsContextPlugin.Builder(HeadphonesWorker.class, true)
+    .setRefreshTime(UPDATE_TIME, UPDATE_TIME, TimeUnit.MINUTES)
+    .build();
+
+ContextManager.start(getContext(), pluginHeadphones);
 ```
 
-### 4b. Automatically Sending Data - Starting/Stopping the Service
-Finally, the last step to automatically starting/stopping the collection of custom `Context Values` is to register for a `GcmNetworkManager` Task. Currently all FlybitsContextPluginServices are GcmTaskServices - however in the near future they will be converted to `WorkManager Tasks`. Below is an example of how you can construct such a task. This should be constructed and scheduled whenever you would like the Service to start collecting data.
+and to stop the `Worker` from running when it is no longer needed.
 ```java
-GcmNetworkManager mGcmNetworkManager = GcmNetworkManager.getInstance(getActivity());
-PeriodicTask.Builder task = new PeriodicTask.Builder()
-    .setTag(HeadphonesService.class.getSimpleName())
-    .setPeriod(TimeUnit.MINUTES.toSeconds(UPDATE_TIME))
-    .setFlex(TimeUnit.MINUTES.toSeconds(UPDATE_TIME))
-    .setUpdateCurrent(true) //Optional
-    .setPersisted(true) //Optional
-    .setRequiredNetwork(PeriodicTask.NETWORK_STATE_ANY) //Optional
-    .setService(HeadphonesService.class);
-mGcmNetworkManager.schedule(task.build());
-```
-
-and to stop the service from running when it is no longer needed.
-```java
-GcmNetworkManager mGcmNetworkManager = GcmNetworkManager.getInstance(getActivity());
-try {
-    mGcmNetworkManager.cancelTask(HeadphonesService.class.getSimpleName(), HeadphonesService.class);
-} catch (IllegalArgumentException ex) {
-    //Something went wrong
-}
+ContextManager.stop(getContext(), pluginHeadphones);
 ```
