@@ -13,11 +13,12 @@ FlybitsManager.addScope(PushScope.SCOPE);
 
 //Add Context Scope which is responsible for sending context data to Flybits
 FlybitsManager.addScope(ContextScope.SCOPE);
+
+//Indicates that this is in debug mode ... logs will be recorded in the logcat
+FlybitsManager.setLoggingVerbosity(VerbosityLevel.ALL);
         
 FlybitsManager manager = new FlybitsManager.Builder(getContext()) 
     .setProjectId(PROJECT_ID_FROM_DEV_PORTAL)
-    //Enable logging inside the logcat
-    .setDebug()
     //Set the language that the SDK should attempt to retrieve Content for. The default is the device language
     .setLanguage("en")
     .build();
