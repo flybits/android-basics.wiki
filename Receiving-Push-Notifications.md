@@ -18,71 +18,44 @@ Finally make sure that module has a google-services.json that is retrieved from 
 ### 2. Creating a FCM Push Receiver Service
 Once you environment is set up with everything that you need for Firebase you need to create an Android Service class for retrieving push notification and displaying them to the end user. Below is an example of such a class.
 ```java
-import android.content.Context;
-import android.util.Log;
-import com.flybits.android.push.FlybitsNotificationManager;
-import com.flybits.android.push.PushManager;
-import com.flybits.android.push.exceptions.FlybitsPushException;
-import com.flybits.android.push.models.Push;
-import com.flybits.commons.library.api.results.callbacks.ObjectResultCallback;
-import com.flybits.commons.library.exceptions.FlybitsException;
-import com.flybits.samples.android.basics.R;
-import com.google.firebase.messaging.FirebaseMessagingService;
+import com.flybits.android.push.models.newPush.DisplayablePush;
+import com.flybits.android.push.models.newPush.Push;
+import com.flybits.android.push.services.PushService;
 import com.google.firebase.messaging.RemoteMessage;
 
-import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
-public class BasicsFCMReceiver extends FirebaseMessagingService {
+public class BasicsFCMReceiver extends PushService {
 
-    private static final String NOTIFICATION_CHANNEL_FLYBITS = "com.flybits.push.channel.generic";
-    private static final String _TAG = "FCMReceiver";
-
+    @NotNull
     @Override
-    public void onMessageReceived(final RemoteMessage message) {
-
-        Log.d(_TAG, "FCM Message Received: " + message.getData().toString());
-
-        final Map data = message.getData();
-        /************************************************************************
-         * SETUP: Step 1
-         *
-         * Parse the Push Notification and verify it is a Push Notification coming
-         * from Flybits
-         ***********************************************************************/
-        PushManager.parsePushNotification(getBaseContext(), data, new ObjectResultCallback<Push>() {
-            @Override
-            public void onSuccess(Push push) {
-                /************************************************************************
-                 * Valid Flybits Push Notification
-                 ***********************************************************************/
-                displayPushSimple(getApplicationContext(), push);
-            }
-
-            @Override
-            public void onException(FlybitsException e) {
-                if (e instanceof FlybitsPushException) {
-                    /************************************************************************
-                     * SETUP: Optional Step
-                     *
-                     * This is not a Flybits Push Notification. It was probably caused by another
-                     * Push service. This should be handled in whichever manner the other Push service
-                     * in your application indicates within their documentation.
-                     ***********************************************************************/
-                }
-            }
-        });
+    public String getNotificationChannelId(@NotNull Push push) {
+        /** 
+          * Implement logic to determine which channel to display under or just return the same channel for all 
+          * notifications. Remember please define all your Notifications channel something in your application
+          * such as your application class.
+          */
+        return SOME_CHANNEL_ID;
     }
 
-    /************************************************************************
-     * Simple Push Display Through Flybits
-     ***********************************************************************/
-    private void displayPushSimple(Context context, Push push){
+    @Override
+    public int getNotificationIconRes(@NotNull DisplayablePush displayablePush) {
+        //Implement logic to determine which icon to display or just return the same icon for all notifications
+        return R.mipmap.ic_flybits_notification;
+    }
 
-        FlybitsNotificationManager manager = new FlybitsNotificationManager.Simplifier(context, push, R.mipmap.ic_flybits_notification)
-            //Other Notification Options can be added here
-            .build();
+    @Override
+    public void onNonFlybitsPushReceived(@NotNull RemoteMessage remoteMessage) {
+        //Implement logic if the application receives non-Flybits push notification
+    }
 
-        manager.show();
+    @Override
+    public void onDisplayableFlybitsPushReceived(@NotNull DisplayablePush push) {
+        super.onDisplayableFlybitsPushReceived(push);
+        /** 
+          * In case you want to use your own logic to display push notifications - remove super from above and 
+          * implement logic
+          */
     }
 }
 ```
