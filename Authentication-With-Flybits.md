@@ -1,7 +1,7 @@
 Once you have successfully imported the [Android Dependencies](https://github.com/flybits/android-basics/wiki/Setting-Up-Dependencies) and synced your project, you will be ready to connect your application to your already [created Flybits Project](https://github.com/flybits/android-basics/wiki/Creating-a-Flybits-Project). 
 
 ### Creating a FlybitsManager
-The process of authentication to Flybits is done through the `FlybitsManager` class. The `FlybitsManager` has a `Builder` class that helps you create a `FlybitsManager` that is most suitable for your needs. There are various optional methods depending on the needs of your application. Below is an example of the `FlybitsManager.Builder` instantiation with all the methods set. **Make sure you implement only the ones you need**
+The process of authentication to Flybits is done through the `FlybitsManager` class. The `FlybitsManager` has a `Builder` class that helps you create a `FlybitsManager` that is most suitable for your needs. There are various optional methods depending on the needs of your application. Below is an example of the `FlybitsManager.Builder` instantiation with all the methods set. **Make sure you implement only the ones you need**.
 ```java
 String PROJECT_ID_FROM_DEV_PORTAL = "";
 
